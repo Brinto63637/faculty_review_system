@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Reviews</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <header class="navbar">
+    <h1>Faculty Review System</h1>
+   
+    <nav>
+  <a href="/submit-review">Submit Review</a>
+  <a href="/view-reviews">View Reviews</a>
+
+  <% if (userRole === 'admin') { %>
+    <a href="/add-faculty">Add Faculty</a>
+  <% } %>
+
+  <form action="/logout" method="POST" class="logout-form">
+    <button type="submit">Logout</button>
+  </form>
+</nav>
+
+  </header>
+   <main class="container">
+  <h2>Faculty Reviews</h2>
+
+  <% if (reviews.length === 0) { %>
+    <p>No reviews available.</p>
+  <% } else { %>
+    <div class="table-card">
+      <table class="reviews-table">
+        <thead>
+          <tr>
+            <th>Faculty</th>
+            <th>Overall</th>
+            <th>Project</th>
+            <th>Teaching</th>
+            <th>Materials</th>
+            <th>Review</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% reviews.forEach(r => { %>
+            <tr>
+              <td class="faculty-name"><%= r.faculty_name %></td>
+
+              <td class="stars"><%= "★".repeat(r.rating) %></td>
+              <td><%= r.project_rating || "-" %></td>
+              <td><%= r.teaching_rating || "-" %></td>
+              <td><%= r.materials_uploading_rating || "-" %></td>
+
+              <td class="review-text"><%= r.comments %></td>
+
+              <td class="date">
+                <%= new Date(r.date).toLocaleDateString() %>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</main>
+
+</body>
+
+</html>

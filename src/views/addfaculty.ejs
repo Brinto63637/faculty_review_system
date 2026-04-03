@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Faculty</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <h1>Faculty Review System</h1>
+
+    <nav>
+      <a href="/submit-review">Submit Review</a>
+      <a href="/view-reviews">View Reviews</a>
+
+      <% if (userRole === 'admin') { %>
+        <a href="/add-faculty">Add Faculty</a>
+      <% } %>
+
+      <form action="/logout" method="POST" class="logout-form">
+        <button type="submit">Logout</button>
+      </form>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+    <h2>Add Faculty</h2>
+
+    <form action="/add-faculty" method="POST">
+
+      <label for="faculty_id">Faculty ID</label>
+      <input type="number" id="faculty_id" name="faculty_id" required>
+
+      <label for="name">Faculty Name</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="department">Department</label>
+      <input type="text" id="department" name="department" required>
+
+      <label for="subjects">Subjects</label>
+      <textarea id="subjects" name="subjects" required></textarea>
+
+      <button type="submit">Add Faculty</button>
+    </form>
+  </main>
+
+</body>
+</html>

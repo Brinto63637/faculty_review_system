@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="/styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Review</title>
+   
+</head>
+<body>
+    <header class="navbar">
+    <h1>Faculty Review System</h1>
+    <nav>
+      <a href="/submit-review">Submit Review</a>
+      <a href="/view-reviews">View Reviews</a>
+      <form action="/logout" method="POST" class="logout-form">
+        <button type="submit">Logout</button>
+      </form>
+    </nav>
+    <nav>
+  <a href="/submit-review">Submit Review</a>
+  <a href="/view-reviews">View Reviews</a>
+
+  <% if (userRole === 'admin') { %>
+    <a href="/add-faculty">Add Faculty</a>
+  <% } %>
+
+  <form action="/logout" method="POST" class="logout-form">
+    <button type="submit">Logout</button>
+  </form>
+</nav>
+
+  </header>
+   <main class="container">
+  <h2>Submit Review</h2>
+
+  <form action="/submit-review" method="POST">
+
+    <div class="form-group">
+      <label>Select Faculty</label>
+      <select name="faculty_id" required>
+        <% faculties.forEach(f => { %>
+          <option value="<%= f.faculty_id %>">
+            <%= f.name %> (ID: <%= f.faculty_id %>)
+          </option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="ratings-grid">
+      <div>
+        <label>Overall</label>
+        <input type="number" name="rating" min="1" max="5" required>
+      </div>
+
+      <div>
+        <label>Project</label>
+        <input type="number" name="project_rating" min="1" max="5" required>
+      </div>
+
+      <div>
+        <label>Teaching</label>
+        <input type="number" name="teaching_rating" min="1" max="5" required>
+      </div>
+
+      <div>
+        <label>Materials</label>
+        <input type="number" name="materials_uploading_rating" min="1" max="5" required>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Review / Comments</label>
+      <textarea name="comments" placeholder="Write your honest feedback..." required></textarea>
+    </div>
+
+    <button type="submit">Submit Review</button>
+  </form>
+</main>
+
+</body>
+</html>
+
